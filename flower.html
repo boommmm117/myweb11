@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Wind Rose Balanced</title>
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at center,#111,#000);
+  overflow:hidden;
+}
+
+.rose{
+  position:relative;
+  width:300px;
+  height:420px;
+}
+
+/* จุดศูนย์กลาง */
+:root{
+  --cx:150px;
+  --cy:170px;
+}
+
+/* ================= ดอก ================= */
+.flower{
+  position:absolute;
+  width:100%;
+  height:100%;
+  animation:wind 4s ease-in-out infinite;
+  z-index:5;
+}
+
+@keyframes wind{
+  0%   { transform:translateX(-6px); }
+  50%  { transform:translateX(6px); }
+  100% { transform:translateX(-6px); }
+}
+
+/* OUTER */
+.petal{
+  position:absolute;
+  width:150px;
+  height:190px;
+  border-radius:60% 60% 50% 50%;
+  background:radial-gradient(circle at 30% 30%,#ff8aa5,#c4002f 70%);
+  box-shadow:0 0 25px rgba(255,0,70,.6);
+  top:var(--cy);
+  left:var(--cx);
+  transform-origin:50% 100%;
+  z-index:5;
+}
+
+.p1{ transform:translate(-50%,-100%) rotate(0deg); }
+.p2{ transform:translate(-50%,-100%) rotate(45deg); }
+.p3{ transform:translate(-50%,-100%) rotate(90deg); }
+.p4{ transform:translate(-50%,-100%) rotate(135deg); }
+.p5{ transform:translate(-50%,-100%) rotate(180deg); }
+.p6{ transform:translate(-50%,-100%) rotate(225deg); }
+.p7{ transform:translate(-50%,-100%) rotate(270deg); }
+.p8{ transform:translate(-50%,-100%) rotate(315deg); }
+
+/* MID */
+.petal-mid{
+  position:absolute;
+  width:110px;
+  height:150px;
+  border-radius:60% 60% 50% 50%;
+  background:radial-gradient(circle at 40% 40%,#ffb3c1,#a00025 80%);
+  box-shadow:0 0 20px rgba(255,0,60,.5);
+  top:var(--cy);
+  left:var(--cx);
+  transform-origin:50% 100%;
+  z-index:6;
+}
+
+.m1{ transform:translate(-50%,-100%) rotate(22deg); }
+.m2{ transform:translate(-50%,-100%) rotate(112deg); }
+.m3{ transform:translate(-50%,-100%) rotate(202deg); }
+.m4{ transform:translate(-50%,-100%) rotate(292deg); }
+
+/* INNER */
+.petal-inner{
+  position:absolute;
+  width:70px;
+  height:110px;
+  border-radius:60% 60% 50% 50%;
+  background:radial-gradient(circle at 50% 50%,#ffd6df,#800020 90%);
+  box-shadow:0 0 15px rgba(255,0,40,.4);
+  top:var(--cy);
+  left:var(--cx);
+  transform-origin:50% 100%;
+  z-index:7;
+}
+
+.i1{ transform:translate(-50%,-100%) rotate(0deg); }
+.i2{ transform:translate(-50%,-100%) rotate(120deg); }
+.i3{ transform:translate(-50%,-100%) rotate(240deg); }
+
+/* เกสร */
+.center{
+  position:absolute;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:radial-gradient(circle,#660018,#2a0008);
+  top:var(--cy);
+  left:var(--cx);
+  transform:translate(-50%,-50%);
+  z-index:10;
+  box-shadow:0 0 20px rgba(255,0,60,.6);
+}
+
+/* ================= ก้าน ================= */
+.stem{
+  position:absolute;
+  width:10px;
+  height:320px;
+  background:linear-gradient(#0f4d0f,#063b06);
+  left:50%;
+  top:210px;
+  transform:translateX(-50%);
+  border-radius:5px;
+  z-index:1;
+}
+/* ================= ใบ ================= */
+.leaf{
+  position:absolute;
+  width:65px;
+  height:115px;
+  background:linear-gradient(to bottom,#0d8a0d,#064d06);
+  border-radius:60%;
+  box-shadow:0 0 15px rgba(0,255,0,.25);
+  transform-origin:top center;
+  z-index:2;
+  top:330px;        
+}
+
+/* ใบซ้าย */
+.leaf.left{
+  left:45%;
+  transform:translateX(-80px) rotate(-22deg);
+  animation:leafMainLeft 5s ease-in-out infinite;
+}
+
+/* ใบขวา */
+.leaf.right{
+  left:35%;
+  transform:translateX(15px) rotate(22deg);
+  animation:leafMainRight 5s ease-in-out infinite;
+}
+
+
+.leaf.right::after{
+  animation:leafTipRight 1.5s ease-in-out infinite;
+}
+
+@keyframes leafMainLeft{
+  0%   { transform:rotate(-18deg); }
+  50%  { transform:rotate(-28deg); }
+  100% { transform:rotate(-18deg); }
+}
+
+@keyframes leafMainRight{
+  0%   { transform:rotate(18deg); }
+  50%  { transform:rotate(28deg); }
+  100% { transform:rotate(18deg); }
+}
+
+@keyframes leafTipLeft{
+  0%   { transform:rotate(-4deg); }
+  50%  { transform:rotate(4deg); }
+  100% { transform:rotate(-4deg); }
+}
+
+@keyframes leafTipRight{
+  0%   { transform:rotate(4deg); }
+  50%  { transform:rotate(-4deg); }
+  100% { transform:rotate(4deg); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="rose">
+
+  <div class="flower">
+    <div class="petal p1"></div>
+    <div class="petal p2"></div>
+    <div class="petal p3"></div>
+    <div class="petal p4"></div>
+    <div class="petal p5"></div>
+    <div class="petal p6"></div>
+    <div class="petal p7"></div>
+    <div class="petal p8"></div>
+
+    <div class="petal-mid m1"></div>
+    <div class="petal-mid m2"></div>
+    <div class="petal-mid m3"></div>
+    <div class="petal-mid m4"></div>
+
+    <div class="petal-inner i1"></div>
+    <div class="petal-inner i2"></div>
+    <div class="petal-inner i3"></div>
+
+    <div class="center"></div>
+  </div>
+
+  <div class="stem"></div>
+  <div class="leaf left"></div>
+  <div class="leaf right"></div>
+
+</div>
+
+</body>
+</html>
